@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Lecteur Audio Moderne (Son + Waveform FIX)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://unpkg.com/tone@14.8.49/build/Tone.js"></script>
+  <script src="https://unpkg.com/wavesurfer.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header><h1>Lecteur Audio Moderne</h1></header>
+
+    <section class="import">
+      <button id="fileButton" class="btn">📂 Importer un fichier</button>
+      <span id="fileName">Aucun fichier.</span>
+      <input id="fileInput" type="file" accept="audio/*" style="display:none">
+    </section>
+
+    <div id="waveform"></div>
+
+    <section class="controls">
+      <button id="playBtn" class="btn" disabled>▶️ Lecture</button>
+      <button id="pauseBtn" class="btn secondary" disabled>⏸ Pause</button>
+      <button id="stopBtn" class="btn secondary" disabled>⏹ Stop</button>
+
+      <label>Vitesse <span id="speedLabel">1.00×</span></label>
+      <input id="speedSlider" type="range" min="0.25" max="4" step="0.01" value="1">
+
+      <label>Pitch (demi-tons) <span id="pitchLabel">0</span></label>
+      <input id="pitchSlider" type="range" min="-12" max="12" step="1" value="0">
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
